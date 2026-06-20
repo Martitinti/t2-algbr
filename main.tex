@@ -1,0 +1,478 @@
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{placeins}
+
+\title{t2 algbra}
+\author{Martín Castro}
+\date{June 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Pregunta 1}
+
+\subsection*{Contexto de la demostracion}
+
+La proposicion 7.92 del libro \textit{Linear Algebra Done Right} de Sheldon Axler se llama
+'best approximation by linear map whose range has dimension'.
+
+\vspace{0.1cm}
+
+Esta proposicion habla sobre  cual es la mejor forma de aproximar una transformacion lineal
+$T$ usando otra transformacion cuyo rango tenga dimension menor o igual que $k$.
+
+En la tarea, queremos demostrar que si $T\in \mathcal L(V,W)$ y
+$S\in \mathcal L(V,W)$ cumple
+
+\[
+\dim(\operatorname{Range}(S))\leq k,
+\]
+
+entonces
+
+\[
+\|T-S\|\geq \sigma_{k+1}.
+\]
+
+Esto significa que ninguna transformacion de rango menor o igual que $k$ puede
+aproximar a $T$ con error menor que $\sigma_{k+1}$.
+
+La idea principal del libro es que la mejor aproximacion se obtiene cortando la SVD
+despues de los primeros $k$ terminos. Es decir, si la SVD de $T$ se escribe como
+
+\[
+Tv=s_1\langle v,e_1\rangle f_1+\cdots+s_m\langle v,e_m\rangle f_m,
+\]
+
+entonces la aproximacion truncada es
+
+\[
+T_kv=s_1\langle v,e_1\rangle f_1+\cdots+s_k\langle v,e_k\rangle f_k.
+\]
+
+Aqui $s_1,\dots,s_m$ son los valores singulares de $T$, ordenados de mayor a menor, y
+$e_i$, $f_i$ son los vectores singulares derechos e izquierdos.
+
+El objetivo es probar que $T_k$ es la mejor aproximacion de rango menor o igual que $k$.
+
+\subsection*{Demostracion}
+
+Sea $T\in \mathcal L(V,W)$ y sean
+
+\[
+s_1\geq s_2\geq \cdots \geq s_m>0
+\]
+
+los valores singlares positivos de $T$. Por la descomposicion en valores singulares,
+existen listas ortonormales $e_1,\dots,e_m$ en $V$ y $f_1,\dots,f_m$ en $W$ tales que
+
+\[
+Tv=s_1\langle v,e_1\rangle f_1+\cdots+s_m\langle v,e_m\rangle f_m.
+\]
+
+Definimos la transformacion truncada $T_k$ por
+
+\[
+T_kv=s_1\langle v,e_1\rangle f_1+\cdots+s_k\langle v,e_k\rangle f_k.
+\]
+
+Esta transformacion conserva solo las primeras $k$ direcciones principales de $T$.
+Por lo tanto, su rango tiene dimension menor o igual que $k$.
+
+Primero se analiza el error de esta aproximacion. Al restar $T-T_k$, los primeros
+$k$ terminos desaparecen y queda
+
+\[
+(T-T_k)v
+=
+s_{k+1}\langle v,e_{k+1}\rangle f_{k+1}
++\cdots+
+s_m\langle v,e_m\rangle f_m.
+\]
+
+Como $f_{k+1},\dots,f_m$ son vectores ortonormales, se tiene
+
+\[
+\|(T-T_k)v\|^2
+=
+s_{k+1}^2|\langle v,e_{k+1}\rangle|^2
++\cdots+
+s_m^2|\langle v,e_m\rangle|^2.
+\]
+
+Como los valores singulares estan ordenados de mayor a menor, para todo $i\geq k+1$
+se cumple
+
+\[
+s_i\leq s_{k+1}.
+\]
+
+Entonces
+
+\[
+\|(T-T_k)v\|^2
+\leq
+s_{k+1}^2
+\left(
+|\langle v,e_{k+1}\rangle|^2+\cdots+|\langle v,e_m\rangle|^2
+\right).
+\]
+
+Por desigualdad de Bessel, la suma anterior es menor o igual que $\|v\|^2$. Por lo tanto,
+
+\[
+\|(T-T_k)v\|^2\leq s_{k+1}^2\|v\|^2.
+\]
+
+De aqui se obtiene
+
+\[
+\|T-T_k\|\leq s_{k+1}.
+\]
+
+Ademas, si tomamos $v=e_{k+1}$, entonces
+
+\[
+(T-T_k)e_{k+1}=s_{k+1}f_{k+1}.
+\]
+
+Por lo tanto,
+
+\[
+\|(T-T_k)e_{k+1}\|=s_{k+1}.
+\]
+
+Asi se concluye que
+
+\[
+\|T-T_k\|=s_{k+1}.
+\]
+
+Ahora falta probar que ninguna otra transformacion de rango menor o igual que $k$
+puede tener un error menor.
+
+Sea $S\in \mathcal L(V,W)$ tal que
+
+\[
+\dim(\operatorname{Range}(S))\leq k.
+\]
+
+Consideremos los vectores
+
+\[
+Se_1,\dots,Se_{k+1}.
+\]
+
+Todos estos vectores pertenecen a $\operatorname{Range}(S)$. Como este espacio tiene
+dimension menor o igual que $k$, una lista de $k+1$ vectores dentro de ese espacio
+debe ser linealmente dependiente.
+
+Por lo tanto, existen escalares $a_1,\dots,a_{k+1}$, no todos cero, tales que
+
+\[
+a_1Se_1+\cdots+a_{k+1}Se_{k+1}=0.
+\]
+
+Usando la linealidad de $S$, esto se puede escribir como
+
+\[
+S(a_1e_1+\cdots+a_{k+1}e_{k+1})=0.
+\]
+
+Definimos
+
+\[
+u=a_1e_1+\cdots+a_{k+1}e_{k+1}.
+\]
+
+Como los coeficientes no son todos cero y los vectores $e_1,\dots,e_{k+1}$ son
+linealmente independientes, se tiene que
+
+\[
+u\neq 0.
+\]
+
+Ademas,
+
+\[
+Su=0.
+\]
+
+este es el paso principal de la demostracion. Como $S$ tiene rango menor o igual que $k$,
+no puede representar completamente las primeras $k+1$ direcciones singulares de $T$.
+Por eso existe una combinacion no nula de esas direcciones que $S$ manda a cero.
+
+Ahora comparamos $T$ y $S$ en el vector $u$. Como $Su=0$, se tiene
+
+\[
+(T-S)u=Tu-Su=Tu.
+\]
+
+Por lo tanto,
+
+\[
+\|(T-S)u\|=\|Tu\|.
+\]
+
+Usando la SVD de $T$, como
+
+\[
+u=a_1e_1+\cdots+a_{k+1}e_{k+1},
+\]
+
+se obtiene
+
+\[
+Tu=s_1a_1f_1+\cdots+s_{k+1}a_{k+1}f_{k+1}.
+\]
+
+Luego,
+
+\[
+\|Tu\|^2
+=
+s_1^2|a_1|^2+\cdots+s_{k+1}^2|a_{k+1}|^2.
+\]
+
+Como
+
+\[
+s_1\geq s_2\geq \cdots \geq s_{k+1},
+\]
+
+entonces cada $s_i^2$, con $1\leq i\leq k+1$, es mayor o igual que
+$s_{k+1}^2$. Por lo tanto,
+
+\[
+\|Tu\|^2
+\geq
+s_{k+1}^2
+\left(
+|a_1|^2+\cdots+|a_{k+1}|^2
+\right).
+\]
+
+Como $e_1,\dots,e_{k+1}$ son ortonormales,
+
+\[
+|a_1|^2+\cdots+|a_{k+1}|^2=\|u\|^2.
+\]
+
+Entonces
+
+\[
+\|Tu\|^2\geq s_{k+1}^2\|u\|^2.
+\]
+
+Sacando raiz,
+
+\[
+\|Tu\|\geq s_{k+1}\|u\|.
+\]
+
+Como $(T-S)u=Tu$, queda
+
+\[
+\|(T-S)u\|\geq s_{k+1}\|u\|.
+\]
+
+Por definicion de norma operador,
+
+\[
+\|T-S\|
+=
+\sup_{v\neq 0}\frac{\|(T-S)v\|}{\|v\|}.
+\]
+
+En particlar, usando el vector $u\neq 0$,
+
+\[
+\|T-S\|
+\geq
+\frac{\|(T-S)u\|}{\|u\|}.
+\]
+
+Por la desigualdad anterior,
+
+\[
+\|T-S\|\geq s_{k+1}.
+\]
+
+Asi, para toda transformacion $S$ con
+
+\[
+\dim(\operatorname{Range}(S))\leq k,
+\]
+
+se cumple
+
+\[
+\|T-S\|\geq s_{k+1}.
+\]
+
+Como la transformacion truncada $T_k$ cumple
+
+\[
+\|T-T_k\|=s_{k+1},
+\]
+
+se llega a que $T_k$ es una mejor aproximacion de $T$ entre todas las
+transformaciones de rango menor o igual que $k$.
+
+\subsection*{P2(a) Valores singulares y varianza explicada}
+
+Para esta parte se uso una carpeta llamada \texttt{imagenes\_bn}, con imagenes en formato \texttt{.png}. Primero se reviso que todas tuvieran tamano $476 \times 472$ pixeles. Las imagenes con otro tamano fueron eliminadas, para que todas pudieran ser representadas con la misma cantidad de pixeles.
+
+Cada imagen fue convertida a escala de grises y luego a un arreglo numerico. Despues, los valores de los pixeles fueron normalizados dividiendo por $255$, quedando entre $0$ y $1$. Luego, cada imagen fue aplanada como un vector fila de largo
+
+\[
+472 \cdot 476 = 224672.
+\]
+
+Con esto se construyo la matriz de datos
+
+\[
+X \in \mathbb{R}^{n \times 224672},
+\]
+
+donde $n$ es la cantidad de imagenes usadas.
+
+Luego se calculo la imagen promedio $\bar{x}$ y se centro la matriz restando este promedio a cada imagen:
+
+\[
+\widetilde{X} = X - \bar{x}.
+\]
+
+A esta matriz centrada se le aplico SVD:
+
+\[
+\widetilde{X} = U \Sigma V^T.
+\]
+
+Con los valores singulares se calculo la varianza explicada acumulada 
+
+\vspace{0.2cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{img_1.png}
+    \caption{Valores singulares de la matriz centrada}
+\end{figure}
+
+\vspace{0.1cm}
+
+En el primer grafico se observa que los valores singulares bajan rapidamente al inicio. Esto muestra que las primeras componentes concentran gran parte de la informacion del dataset.
+
+\vspace{0.1cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{img_2.png}
+    \caption{Varianza explicada acumulada}
+\end{figure}
+
+\vspace{0.1cm}
+
+Del segundo grafico se obtiene que para explicar el $90\%$ de la varianza se necesitan
+
+\[
+k_{90} = 103
+\]
+
+componentes. Para explicar el $99\%$ de la varianza se necesitan
+
+\[
+k_{99} = 277
+\]
+
+componentes.
+
+Por lo tanto, el dataset puede aproximarse de buena forma usando menos componentes que la cantidad total de pixeles. Sin embargo, para conservar detalles mas finos de las imagenes se necesitan mas componentes.
+```
+\vspace{0.1cm}
+
+
+\subsection*{P2(b) Eigen-imagenes}
+
+En esta parte se muestra la imagen promedio del dataset y las primeras 12 eigen-imagenes obtenidas desde la matriz $V^T$ de la descomposicion SVD. Cada eigen-imagen corresponde a una fila de $V^T$ reordenada con la dimension original de las imagenes, es decir, $472 \times 476$ pixeles.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{img_3.png}
+    \caption{Imagen promedio del dataset}
+\end{figure}
+
+La imagen promedio muestra la estructura general del set de imagenes. Se observa un una cara centrada, con rasgos principales como cabeza, ojos, nariz, boca, pelo y barba.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{img_4.png}
+    \caption{Primeras 12 eigen-imagenes}
+\end{figure}
+
+Las eigen-imagenes muestran las principales formas en que las imagenes cambian respecto de la imagen promedio. En la primera eigen-imagen se nota una variacion bastante general del rostro, sobre todo en el fondo, el contorno de la cabeza y las zonas oscuras del pelo o la barba. Por eso se ven cambios marcados de contraste en la silueta.
+
+La segunda eigen-imagen parece mostrar principalmente cambios de iluminacion y contraste, especialmente entre la parte superior del rostro y el fondo. Tambien se notan diferencias relacionadas con el pelo y la forma de la cabeza.
+
+La tercera eigen-imagen ya muestra variaciones mas enfocadas en los rasgos de la cara, como los ojos, la nariz y la boca. En comparacion con las dos primeras, esta componente empieza a representar detalles mas internos del rostro y no solo cambios generales de forma o luz.
+
+En general, las primeras eigen-imagenes resumen los patrones mas importantes del dataset. Las siguientes componentes van agregando detalles mas especificos, como bordes, texturas y diferencias particulares entre las imagenes.
+
+
+\subsection*{P2(c) Reconstruccion progresiva}
+
+Para esta parte se tomo una imagen del dataset y se reconstruyo usando distintas cantidades de eigen-imagenes. La idea es comparar como mejora la aproximacion cuando aumenta el valor de $k$.
+
+La reconstruccion se hizo usando la formula
+
+\[
+\hat{x}_k = \bar{x} + \sum_{i=1}^{k} z_i v_i,
+\]
+
+donde cada coeficiente esta dado por
+
+\[
+z_i = \widetilde{x}^T v_i.
+\]
+
+En este caso se usaron los valores
+
+\[
+k = [1, 3, 5, 10, 20, 50, 150, 200, 225, 225, 277]
+\]
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{img_5.png}
+    \caption{Reconstruccion progresiva de una imagen del dataset}
+\end{figure}
+
+Con valores pequenos de $k$, como $k=1$, $k=3$ y $k=5$, la reconstruccion es muy borrosa. En esa etapa solo se alcanza a ver la forma general del rostro, pero todavia no aparecen con claridad detalles importantes como los lentes, la barba o el contorno del pelo.
+
+Para $k=10$ y $k=20$, la imagen empieza a verse un poco mas definida. Ya se distinguen mejor algunas partes de la cara, aunque la reconstruccion sigue siendo bastante difusa y aun faltan varios detalles finos.
+
+Con $k=50$, la mejora ya es mucho mas notoria. En este caso aparecen con mayor claridad rasgos como los lentes, la barba, el pelo y la forma general del rostro. Desde $k=103$, la reconstruccion ya se ve visualmente bastante buena y se parece de forma clara a la imagen original.
+
+Luego, con $k=150$ y $k=200$, se recuperan aun mas detalles y la imagen se vuelve mas nitida. Finalmente, con $k=225$ y $k=277$, la reconstruccion es muy cercana a la original, ya que se observan mejor las texturas, los bordes y los contrastes del rostro.
+
+En general, se puede decir que la reconstruccion empieza a ser visualmente satisfactoria alrededor de $k=103$, mientras que desde $k=200$ la calidad ya es muy parecida a la imagen original.
+
+\subsection*{Referencia y uso de IA}
+
+holaaa, siento que la demostracion es bastante parecida a la del libro al leerla de nuevo, pero esto pasa porque se me hace imposible de demostrarla siguiendo una logocia no similar a la del libro, aunque supongo que eso es lo que estaban buscando, calcar lo del libro, con tus propias palabras y explicando mejor, ya que siento que hay varias partes en las cuales se salta pasos presuponiendo que ya sabemos 
+
+Axler, Sheldon. \textit{Linear Algebra Done Right}, 4th ed., Proposition 7.92,
+\textit{best approximation by linear map whose range has dimension $\leq k$}.
+
+https://numpy.org/doc/stable/reference/generated/numpy.linalg.svd.html
+
+https://www.kaggle.com/datasets/elliotp/idoc-mugshots - fuente de obtencion de las img, fueron seleccionadas las primeras 400 que mi computadora ordeno de no se que forma ;)
+
+El uso de ia en esta tarea fue resumida a crear la base del latex,
+y el github estan 2 carpetas de imgs, la original con un script que combierte todas las imagenes a blanco y negro, este script esta hecho con inteligencia artificial en su totalidad
+
+
+
+\end{document}
